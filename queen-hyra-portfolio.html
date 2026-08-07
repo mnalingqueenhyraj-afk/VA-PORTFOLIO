@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Queen Hyra Joy — Virtual Assistant & Social Media Manager for Real Estate</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,900&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#182620;
+    --ink-soft:#2c3d34;
+    --parchment:#f5efe2;
+    --parchment-2:#ece3cf;
+    --brass:#a3812f;
+    --brass-light:#cfa94f;
+    --brick:#a8402a;
+    --sage:#77896a;
+    --line:rgba(24,38,32,0.16);
+    --max:1120px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--parchment);
+    color:var(--ink);
+    font-family:'Inter', sans-serif;
+    font-size:16px;
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  ::selection{ background:var(--brass-light); color:var(--ink); }
+
+  a{ color:inherit; }
+  .wrap{ max-width:var(--max); margin:0 auto; padding:0 32px; }
+
+  h1,h2,h3,h4{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    letter-spacing:-0.01em;
+    color:var(--ink);
+  }
+
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--brass);
+    font-weight:600;
+  }
+
+  /* ---------- texture ---------- */
+  body::before{
+    content:"";
+    position:fixed; inset:0;
+    background-image:
+      radial-gradient(circle at 1px 1px, rgba(24,38,32,0.05) 1px, transparent 0);
+    background-size: 22px 22px;
+    pointer-events:none;
+    z-index:0;
+    opacity:0.5;
+  }
+
+  /* ---------- nav ---------- */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:rgba(245,239,226,0.86);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  nav.wrap{
+    display:flex; align-items:center; justify-content:space-between;
+    height:76px;
+  }
+  .brandmark{
+    display:flex; align-items:center; gap:10px;
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:19px;
+  }
+  .brandmark .stamp{
+    width:34px; height:34px; border-radius:50%;
+    border:1.5px solid var(--ink);
+    display:flex; align-items:center; justify-content:center;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px; font-weight:600;
+    flex-shrink:0;
+  }
+  nav ul{
+    list-style:none; display:flex; gap:34px;
+  }
+  nav ul li a{
+    text-decoration:none;
+    font-size:14px; font-weight:500;
+    color:var(--ink-soft);
+    position:relative;
+    padding-bottom:4px;
+  }
+  nav ul li a::after{
+    content:""; position:absolute; left:0; bottom:0;
+    width:0%; height:1.5px; background:var(--brass);
+    transition:width .3s ease;
+  }
+  nav ul li a:hover::after{ width:100%; }
+  .nav-links{ display:flex; align-items:center; gap:34px; }
+  .nav-cta{
+    background:var(--ink); color:var(--parchment) !important;
+    padding:10px 20px; border-radius:2px;
+    font-size:13px; font-weight:600;
+  }
+  .nav-cta::after{ display:none; }
+  .nav-toggle{ display:none; }
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative; z-index:1;
+    padding:96px 0 70px;
+    overflow:hidden;
+  }
+  .hero-grid{
+    display:grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap:56px;
+    align-items:center;
+  }
+  .sign-rig{
+    display:flex; justify-content:center; align-items:flex-start;
+    perspective:800px;
+  }
+  .sign-post{
+    position:relative;
+    width:min(320px, 90%);
+  }
+  .post-line{
+    position:absolute; left:50%; top:-40px; bottom:-60px;
+    width:3px; background:var(--ink); transform:translateX(-50%);
+    z-index:0;
+    border-radius:2px;
+  }
+  .hook{
+    width:14px; height:14px; border:3px solid var(--ink);
+    border-radius:50%;
+    position:absolute; left:50%; top:-46px; transform:translateX(-50%);
+    background:var(--parchment);
+  }
+  .sign-board{
+    transform-origin: 50% -10%;
+    animation: swingIn 1.4s cubic-bezier(.2,1.4,.4,1) both;
+    background:var(--ink);
+    color:var(--parchment);
+    border:2px solid var(--ink);
+    padding:34px 26px;
+    text-align:center;
+    box-shadow:0 24px 40px -20px rgba(24,38,32,0.5);
+    position:relative;
+  }
+  .sign-board::before{
+    content:"";
+    position:absolute; left:50%; top:-9px; transform:translateX(-50%);
+    width:16px; height:16px; background:var(--brass);
+    border-radius:50%;
+    border:2px solid var(--ink);
+  }
+  .sign-board .tag{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px; letter-spacing:0.16em; color:var(--brass-light);
+    text-transform:uppercase; margin-bottom:10px;
+  }
+  .sign-board h2{
+    color:var(--parchment);
+    font-size:clamp(28px,4vw,38px);
+    line-height:1.05;
+    margin-bottom:6px;
+  }
+  .sign-board .sub{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12.5px;
+    color:var(--parchment-2);
+    opacity:0.85;
+  }
+  @keyframes swingIn{
+    0%{ transform: rotate(-14deg); opacity:0; }
+    55%{ transform: rotate(6deg); opacity:1; }
+    75%{ transform: rotate(-3deg); }
+    100%{ transform: rotate(0deg); }
+  }
+  @media (prefers-reduced-motion: reduce){
+    .sign-board{ animation:none; opacity:1; transform:none; }
+  }
+
+  .hero-copy .eyebrow{ margin-bottom:18px; display:inline-block; }
+  .hero-copy h1{
+    font-size:clamp(38px, 5.6vw, 64px);
+    line-height:1.02;
+    margin-bottom:22px;
+  }
+  .hero-copy h1 em{
+    font-style:italic; color:var(--brass);
+  }
+  .hero-copy p.lede{
+    font-size:18px;
+    color:var(--ink-soft);
+    max-width:46ch;
+    margin-bottom:32px;
+  }
+  .hero-actions{ display:flex; gap:14px; flex-wrap:wrap; margin-bottom:44px; }
+  .btn{
+    display:inline-flex; align-items:center; gap:8px;
+    padding:14px 26px;
+    font-size:14px; font-weight:600;
+    text-decoration:none;
+    border-radius:2px;
+    transition: transform .25s ease, box-shadow .25s ease;
+  }
+  .btn-primary{
+    background:var(--brick); color:var(--parchment);
+    box-shadow:0 10px 24px -10px rgba(168,64,42,0.6);
+  }
+  .btn-primary:hover{ transform:translateY(-2px); box-shadow:0 16px 28px -10px rgba(168,64,42,0.55); }
+  .btn-ghost{
+    border:1.5px solid var(--ink); color:var(--ink);
+  }
+  .btn-ghost:hover{ background:var(--ink); color:var(--parchment); }
+
+  .stat-strip{
+    display:grid; grid-template-columns:repeat(3,1fr);
+    border-top:1px solid var(--line);
+    padding-top:26px;
+  }
+  .stat-strip div + div{ border-left:1px solid var(--line); padding-left:22px; }
+  .stat-num{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:26px; font-weight:600; color:var(--ink);
+    display:block;
+  }
+  .stat-label{
+    font-size:12.5px; color:var(--ink-soft); margin-top:4px;
+  }
+
+  /* ---------- section shell ---------- */
+  section{ position:relative; z-index:1; padding:96px 0; }
+  .section-head{
+    display:flex; justify-content:space-between; align-items:flex-end;
+    gap:24px; margin-bottom:52px;
+    border-bottom:1px solid var(--line);
+    padding-bottom:24px;
+  }
+  .section-head h2{ font-size:clamp(28px,3.4vw,40px); margin-top:8px; }
+  .section-head .kicker{ max-width:38ch; color:var(--ink-soft); font-size:14.5px; }
+
+  .reveal{
+    opacity:0; transform:translateY(28px);
+    transition: opacity .7s ease, transform .7s ease;
+  }
+  .reveal.is-visible{ opacity:1; transform:translateY(0); }
+
+  /* ---------- listing description ---------- */
+  .listing-desc{
+    display:grid; grid-template-columns: 0.9fr 1.1fr; gap:60px;
+    align-items:start;
+  }
+  .listing-desc .plate{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px; letter-spacing:0.1em; color:var(--brass);
+    text-transform:uppercase; margin-bottom:14px;
+  }
+  .listing-desc p{
+    font-size:17px; color:var(--ink-soft); margin-bottom:16px; max-width:56ch;
+  }
+  .spec-sheet{
+    border:1px solid var(--line); background:var(--parchment-2);
+  }
+  .spec-row{
+    display:flex; justify-content:space-between;
+    padding:14px 20px; font-size:14px;
+    border-bottom:1px solid var(--line);
+    font-family:'IBM Plex Mono', monospace;
+  }
+  .spec-row:last-child{ border-bottom:none; }
+  .spec-row span:first-child{ color:var(--ink-soft); }
+  .spec-row span:last-child{ font-weight:600; }
+
+  /* ---------- real estate focus (signature section) ---------- */
+  .re-focus{
+    background:var(--ink);
+    color:var(--parchment);
+    border-radius:4px;
+  }
+  .re-focus .section-head{ border-bottom-color:rgba(245,239,226,0.18); }
+  .re-focus .section-head h2, .re-focus .eyebrow{ color:var(--parchment); }
+  .re-focus .eyebrow{ color:var(--brass-light); }
+  .re-focus .kicker{ color:var(--parchment-2); opacity:0.8; }
+  .re-grid{
+    display:grid; grid-template-columns:repeat(3,1fr); gap:2px;
+    background:rgba(245,239,226,0.14);
+    border:1px solid rgba(245,239,226,0.14);
+  }
+  .re-card{
+    background:var(--ink);
+    padding:32px 28px;
+    transition: background .3s ease;
+  }
+  .re-card:hover{ background:var(--ink-soft); }
+  .re-card .num{
+    font-family:'IBM Plex Mono', monospace;
+    color:var(--brass-light); font-size:13px; margin-bottom:16px; display:block;
+  }
+  .re-card h3{ color:var(--parchment); font-size:20px; margin-bottom:10px; }
+  .re-card p{ color:var(--parchment-2); font-size:14.5px; opacity:0.85; }
+
+  /* ---------- features grid ---------- */
+  .feat-grid{
+    display:grid; grid-template-columns:repeat(3,1fr); gap:1px;
+    background:var(--line);
+    border:1px solid var(--line);
+  }
+  .feat-card{
+    background:var(--parchment); padding:30px 26px;
+    transition: transform .25s ease;
+  }
+  .feat-card:hover{ transform:translateY(-4px); }
+  .feat-card .icon{
+    width:38px; height:38px; margin-bottom:16px;
+    color:var(--brass);
+  }
+  .feat-card h4{ font-size:17px; margin-bottom:8px; }
+  .feat-card p{ font-size:14px; color:var(--ink-soft); }
+
+  /* ---------- portfolio / past listings ---------- */
+  .listing-grid{
+    display:grid; grid-template-columns:repeat(2,1fr); gap:24px;
+  }
+  .listing-card{
+    position:relative;
+    background:var(--parchment-2);
+    border:1px solid var(--line);
+    padding:30px 28px 26px;
+    overflow:hidden;
+  }
+  .listing-card .top-row{
+    display:flex; justify-content:space-between; align-items:flex-start;
+    margin-bottom:18px;
+  }
+  .listing-card .addr{
+    font-family:'Fraunces', serif; font-size:21px; font-weight:600;
+  }
+  .listing-card .loc{
+    font-family:'IBM Plex Mono', monospace; font-size:12px; color:var(--brass);
+    text-transform:uppercase; letter-spacing:0.08em; margin-top:4px;
+  }
+  .listing-card .role{
+    font-size:13px; color:var(--ink-soft); font-style:italic; margin-bottom:14px;
+  }
+  .listing-card ul{ list-style:none; }
+  .listing-card ul li{
+    font-size:14px; color:var(--ink-soft);
+    padding-left:16px; position:relative; margin-bottom:8px;
+  }
+  .listing-card ul li::before{
+    content:"—"; position:absolute; left:0; color:var(--brass);
+  }
+  .stamp-sold{
+    position:absolute; top:22px; right:22px;
+    width:88px; height:88px;
+    border:3px solid var(--brick);
+    border-radius:50%;
+    color:var(--brick);
+    display:flex; align-items:center; justify-content:center;
+    font-family:'IBM Plex Mono', monospace;
+    font-weight:700; font-size:13px; letter-spacing:0.06em;
+    transform: rotate(-16deg) scale(0);
+    opacity:0;
+    transition: transform .5s cubic-bezier(.3,1.6,.5,1), opacity .4s ease;
+  }
+  .listing-card.is-visible .stamp-sold{
+    transform: rotate(-16deg) scale(1);
+    opacity:0.9;
+  }
+
+  /* ---------- why real estate ---------- */
+  .why-list{
+    display:grid; grid-template-columns:1fr 1fr; gap:0 60px;
+  }
+  .why-item{
+    display:flex; gap:18px; padding:22px 0;
+    border-bottom:1px solid var(--line);
+  }
+  .why-item .mk{
+    font-family:'IBM Plex Mono', monospace;
+    color:var(--brass); font-weight:600; font-size:14px; flex-shrink:0; padding-top:2px;
+  }
+  .why-item h4{ font-size:16px; margin-bottom:4px; }
+  .why-item p{ font-size:14px; color:var(--ink-soft); }
+
+  /* ---------- contact / cta ---------- */
+  .contact{
+    background:var(--brick);
+    color:var(--parchment);
+    border-radius:4px;
+    text-align:center;
+    padding:80px 40px;
+  }
+  .contact .eyebrow{ color:var(--parchment); opacity:0.85; }
+  .contact h2{ color:var(--parchment); font-size:clamp(30px,4vw,46px); margin:14px 0 18px; }
+  .contact p{ color:var(--parchment); opacity:0.9; max-width:52ch; margin:0 auto 34px; font-size:16px; }
+  .contact-links{ display:flex; gap:16px; justify-content:center; flex-wrap:wrap; }
+  .contact .btn-primary{ background:var(--parchment); color:var(--brick); box-shadow:none; }
+  .contact .btn-primary:hover{ transform:translateY(-2px); }
+  .contact .btn-ghost{ border-color:var(--parchment); color:var(--parchment); }
+  .contact .btn-ghost:hover{ background:var(--parchment); color:var(--brick); }
+
+  footer{
+    padding:36px 0 50px;
+    text-align:center;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px; color:var(--ink-soft);
+  }
+
+  @media (max-width: 860px){
+    .hero-grid{ grid-template-columns:1fr; }
+    .sign-rig{ order:-1; margin-bottom:20px; }
+    .listing-desc{ grid-template-columns:1fr; gap:30px; }
+    .re-grid{ grid-template-columns:1fr; }
+    .feat-grid{ grid-template-columns:1fr; }
+    .listing-grid{ grid-template-columns:1fr; }
+    .why-list{ grid-template-columns:1fr; }
+    nav ul{ display:none; }
+    nav.wrap{ height:auto; padding-top:14px; padding-bottom:14px; flex-wrap:wrap; gap:12px; }
+    .nav-cta{ padding:9px 16px; font-size:12.5px; }
+    .stat-strip{ grid-template-columns:1fr; gap:14px; }
+    .stat-strip div + div{ border-left:none; padding-left:0; border-top:1px solid var(--line); padding-top:14px; }
+    .section-head{ flex-direction:column; align-items:flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="wrap">
+    <div class="brandmark">
+      <div class="stamp">QH</div>
+      Queen&nbsp;Hyra&nbsp;Joy
+    </div>
+    <div class="nav-links">
+      <ul>
+        <li><a href="#listing">The Listing</a></li>
+        <li><a href="#real-estate">Real Estate</a></li>
+        <li><a href="#portfolio">Portfolio</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <a href="#contact" class="nav-cta">Schedule a Showing</a>
+    </div>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <span class="eyebrow">Virtual Assistant · Social Media Manager</span>
+      <h1>I help real estate<br>brands get <em>seen</em>,<br>trusted, and <em>chosen</em>.</h1>
+      <p class="lede">Based in the Philippines, working AU / US / UK hours. I run the content, outreach, and admin systems that keep a real estate brand visible, credible, and consistently in front of the right buyers and sellers.</p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn btn-primary">Schedule a Showing →</a>
+        <a href="#portfolio" class="btn btn-ghost">View Past Listings</a>
+      </div>
+      <div class="stat-strip">
+        <div>
+          <span class="stat-num">4+</span>
+          <span class="stat-label">Businesses managed across AU, US & UK</span>
+        </div>
+        <div>
+          <span class="stat-num">3</span>
+          <span class="stat-label">Time zones covered without missing a beat</span>
+        </div>
+        <div>
+          <span class="stat-num">100%</span>
+          <span class="stat-label">Remote-ready, onboarding in days not weeks</span>
+        </div>
+      </div>
+    </div>
+    <div class="sign-rig">
+      <div class="sign-post">
+        <div class="post-line"></div>
+        <div class="hook"></div>
+        <div class="sign-board">
+          <div class="tag">Status</div>
+          <h2>For Hire</h2>
+          <div class="sub">VA / SMM · Real Estate Ready · Inquire Within</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="listing">
+  <div class="wrap">
+    <div class="listing-desc reveal">
+      <div>
+        <div class="plate">The Listing</div>
+        <h2 style="font-size:clamp(26px,3vw,34px); margin-bottom:18px;">A VA who runs your online presence like it's her own listing to sell.</h2>
+        <p>I've spent my career as the person behind the scenes making small and independent businesses look, sound, and run like bigger ones. Content calendars that never go quiet. Outreach that turns cold leads into warm conversations. Admin that keeps the business side clean while the owner does the actual work.</p>
+        <p>That same system, applied to real estate, means your listings get seen consistently, your audience keeps hearing from you, and your inbox stops being where opportunities go to die.</p>
+      </div>
+      <div class="spec-sheet">
+        <div class="spec-row"><span>Role</span><span>Virtual Assistant & SMM</span></div>
+        <div class="spec-row"><span>Specialty</span><span>Real Estate Marketing</span></div>
+        <div class="spec-row"><span>Location</span><span>Philippines (Remote)</span></div>
+        <div class="spec-row"><span>Coverage</span><span>AU / US / UK Hours</span></div>
+        <div class="spec-row"><span>Availability</span><span>Open to Inquiries</span></div>
+        <div class="spec-row"><span>Onboarding</span><span>Fast, Documented</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="real-estate">
+  <div class="wrap re-focus">
+    <div class="wrap" style="padding:56px 40px 40px;">
+      <div class="section-head reveal">
+        <div>
+          <span class="eyebrow">Built for Real Estate</span>
+          <h2>Everything a listing needs to keep working after the photos are taken.</h2>
+        </div>
+        <p class="kicker">A property doesn't sell itself once it's photographed. It sells because someone keeps it visible, keeps buyers warm, and keeps the follow-up moving. That's the role I fill.</p>
+      </div>
+      <div class="re-grid reveal">
+        <div class="re-card">
+          <span class="num">01</span>
+          <h3>Listing Content</h3>
+          <p>Turning property photos and details into posts, captions, and stories that stop the scroll and drive inquiries.</p>
+        </div>
+        <div class="re-card">
+          <span class="num">02</span>
+          <h3>Local Audience Growth</h3>
+          <p>Building the kind of neighborhood presence agents rely on for farming, referrals, and staying top of mind.</p>
+        </div>
+        <div class="re-card">
+          <span class="num">03</span>
+          <h3>Lead Follow-Up</h3>
+          <p>Keeping buyer and seller inquiries organized and answered, so a slow reply never costs you a deal.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <span class="eyebrow">Property Features</span>
+        <h2>What comes standard.</h2>
+      </div>
+      <p class="kicker">The core skill set behind every account I run, real estate or otherwise.</p>
+    </div>
+    <div class="feat-grid reveal">
+      <div class="feat-card">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="7" width="18" height="13" rx="1"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+        <h4>Social Media Management</h4>
+        <p>Content creation, scheduling, and engagement that keeps a brand active and consistent.</p>
+      </div>
+      <div class="feat-card">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 4h16v16H4z"/><path d="M4 9h16M9 4v16"/></svg>
+        <h4>Real Estate & Listing Content</h4>
+        <p>Property-ready captions, carousels, and campaigns built around what actually moves listings.</p>
+      </div>
+      <div class="feat-card">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 4l16 16M20 4L4 20"/></svg>
+        <h4>Cold Outreach & Lead Gen</h4>
+        <p>Finding and opening conversations with the right people before your competitors do.</p>
+      </div>
+      <div class="feat-card">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>
+        <h4>Client Communication</h4>
+        <p>Clear, timely follow-up so no lead, question, or client goes unanswered.</p>
+      </div>
+      <div class="feat-card">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg>
+        <h4>Bookkeeping & Admin</h4>
+        <p>The unglamorous backend work that keeps a business's records clean and current.</p>
+      </div>
+      <div class="feat-card">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M3 10h18M8 2v4M16 2v4"/></svg>
+        <h4>Content Calendars</h4>
+        <p>Planned, scheduled, and never scrambling the morning of a post.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="portfolio">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <span class="eyebrow">Past Listings</span>
+        <h2>Businesses I've represented.</h2>
+      </div>
+      <p class="kicker">Real accounts, real ongoing work, across three countries.</p>
+    </div>
+    <div class="listing-grid">
+      <div class="listing-card reveal">
+        <div class="stamp-sold">CLOSED<br>DEAL</div>
+        <div class="top-row">
+          <div>
+            <div class="addr">Strength Realized</div>
+            <div class="loc">Fitness Coaching · Repositioning to Women 40+</div>
+          </div>
+        </div>
+        <div class="role">Social Media Manager</div>
+        <ul>
+          <li>Managed full social presence through a brand repositioning</li>
+          <li>Handled account restrictions and client-facing communications</li>
+          <li>Kept content consistent while the brand direction evolved</li>
+        </ul>
+      </div>
+      <div class="listing-card reveal">
+        <div class="stamp-sold">CLOSED<br>DEAL</div>
+        <div class="top-row">
+          <div>
+            <div class="addr">Perth Eco Clean</div>
+            <div class="loc">Home Services · Perth, Australia</div>
+          </div>
+        </div>
+        <div class="role">Virtual Assistant & Social Media Manager</div>
+        <ul>
+          <li>Ran ongoing content and audience engagement</li>
+          <li>Reviewed and adjusted service agreements to fit the business</li>
+          <li>Handled day-to-day admin so the owner could focus on jobs</li>
+        </ul>
+      </div>
+      <div class="listing-card reveal">
+        <div class="stamp-sold">CLOSED<br>DEAL</div>
+        <div class="top-row">
+          <div>
+            <div class="addr">Mid Cheshire Window Cleaning</div>
+            <div class="loc">Home Services · Cheshire, UK</div>
+          </div>
+        </div>
+        <div class="role">Virtual Assistant & Social Media Manager</div>
+        <ul>
+          <li>Delivered consistent social content on a set schedule</li>
+          <li>Supported outreach to grow the local customer base</li>
+        </ul>
+      </div>
+      <div class="listing-card reveal">
+        <div class="stamp-sold">CLOSED<br>DEAL</div>
+        <div class="top-row">
+          <div>
+            <div class="addr">Trades Success Club</div>
+            <div class="loc">Trades Networking Community · UK</div>
+          </div>
+        </div>
+        <div class="role">Marketing & Community Support</div>
+        <ul>
+          <li>Supported outreach and content for a members-based community</li>
+          <li>Applied the same lead-gen approach real estate referrals run on</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <span class="eyebrow">Why Real Estate Clients Work With Me</span>
+        <h2>What you get on day one.</h2>
+      </div>
+    </div>
+    <div class="why-list reveal">
+      <div class="why-item">
+        <div class="mk">01</div>
+        <div><h4>A system, not guesswork</h4><p>I already run multiple international accounts at once. Your listings get a process, not scattered posting.</p></div>
+      </div>
+      <div class="why-item">
+        <div class="mk">02</div>
+        <div><h4>Local, trust-based marketing</h4><p>Real estate is won on trust and visibility. That's the exact game I've been playing for every client I've managed.</p></div>
+      </div>
+      <div class="why-item">
+        <div class="mk">03</div>
+        <div><h4>Timezone-ready</h4><p>Comfortable working AU, US, and UK hours, so your content and follow-up don't wait on mine.</p></div>
+      </div>
+      <div class="why-item">
+        <div class="mk">04</div>
+        <div><h4>Fast, documented onboarding</h4><p>I come with process already built. You won't spend your first month training me from scratch.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap contact reveal">
+    <span class="eyebrow">Inquire Within</span>
+    <h2>Let's get your listings the attention they're worth.</h2>
+    <p>Open to real estate agents, brokers, and teams who want their online presence handled by someone who treats it like her own listing to close.</p>
+    <div class="contact-links">
+      <a href="mailto:mnalingqueenhyraj@gmail.com" class="btn btn-primary">mnalingqueenhyraj@gmail.com</a>
+      <a href="#" class="btn btn-ghost">+63 XXX XXX XXXX</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  Queen Hyra Joy — Virtual Assistant &amp; Social Media Manager · Philippines, Remote
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+      }
+    });
+  }, { threshold: 0.15 });
+
+  document.querySelectorAll('.reveal, .listing-card').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
